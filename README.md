@@ -4,6 +4,8 @@
 
 A small Mac app that copies photos off a Nikon camera over USB, into a folder per day. It only copies: it never deletes or changes anything on the camera.
 
+<img src="screenshot.png" width="900" alt="Nikon Import window with photo thumbnails grouped by day, three of them selected to import">
+
 ## Install
 
 You need an Apple Silicon Mac (M1 or newer) with macOS 14 or later. Tested with JPEGs on a Z 6II. Other Nikons, RAW and video are untested.

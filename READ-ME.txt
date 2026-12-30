@@ -1,0 +1,21 @@
+NIKON IMPORT
+
+Copies photos off a Nikon camera over USB. Needs an Apple Silicon Mac (M1 or
+newer) with macOS 14 or later. Nothing else to install. Tested with JPEGs on a
+Z 6II; other Nikons, RAW and video are untested.
+
+INSTALL
+1. Drag Nikon Import into Applications.
+2. Open it. The first time, macOS will say it can't check the app, because it
+   isn't from the App Store or a registered developer. Click Done.
+3. Open System Settings > Privacy & Security, scroll down and click Open Anyway
+   next to Nikon Import. You only need to do this once.
+
+USE
+1. Plug the camera in and turn it on. Quit Photos and Image Capture first.
+2. Click photos to select them (shift-click for a range), then Import Selected.
+   Import All New copies everything you haven't imported yet.
+3. Photos go in Pictures/Nikon, in a folder per day. To put them somewhere
+   else, click Change at the bottom left. The app remembers your choice.
+
+The app only copies. It never deletes or changes anything on the camera.

@@ -355,10 +355,11 @@ struct ContentView: View {
                     Spacer()
                     Button("Stop") { camera.cancel() }
                 } else {
-                    Button { chooseFolder() } label: { Label(camera.folder.lastPathComponent, systemImage: "folder") }
-                        .help("Import to \(camera.folder.path). Click to change.")
+                    Label("Import to \((camera.folder.path as NSString).abbreviatingWithTildeInPath)", systemImage: "folder")
+                        .lineLimit(1).truncationMode(.middle).help(camera.folder.path)
+                    Button("Change…") { chooseFolder() }.help("Choose where imported photos go")
                     if let s = camera.summary {
-                        Text(s).foregroundStyle(.secondary)
+                        Text(s).foregroundStyle(.secondary).fixedSize()
                         Button("Show in Finder") { NSWorkspace.shared.open(camera.folder) }.buttonStyle(.link)
                     }
                     Spacer()
@@ -380,6 +381,8 @@ struct ContentView: View {
         let panel = NSOpenPanel()
         panel.canChooseFiles = false; panel.canChooseDirectories = true; panel.canCreateDirectories = true
         panel.prompt = "Import Here"
+        panel.message = "Choose where to put imported photos. Each day gets its own folder inside."
+        panel.directoryURL = camera.folder
         if panel.runModal() == .OK, let url = panel.url { camera.folder = url }
     }
 }
